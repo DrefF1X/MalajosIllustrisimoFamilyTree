@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malajos Family Tree</title>
+<meta name="claude:search" content="A Malajos and Illustrisimo family tree where relatives add people with photos, videos, birthplaces, life stories, hobbies and favorite songs. Search, zoom, highlight a bloodline and open each profile. Deep green and gold heirloom design.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ec;--card:#fbfdf9;--ink:#182a20;--mute:#53665a;--leaf:#1f5a40;--gold:#b58a2e;--red:#a8362c;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101b15;--card:#192a20;--ink:#e8f0e8;--mute:#a3b7a9;--leaf:#7cc39c;--gold:#d9b25c;--red:#ef8a7f;--on:#0e1a13;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101b15;--card:#192a20;--ink:#e8f0e8;--mute:#a3b7a9;--leaf:#7cc39c;--gold:#d9b25c;--red:#ef8a7f;--on:#0e1a13;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Karla,system-ui,sans-serif}
+header{text-align:center;padding:0 0 24px;background:#1d4a38;color:#f6faf2;border-bottom:6px double #d9b25c}
+header h1,header p{padding:0 20px}h1{margin-top:20px}
+.scene{position:relative;height:clamp(220px,40vw,340px);overflow:hidden}.scene svg{width:100%;height:100%;display:block}
+.crown{transform-origin:400px 210px;animation:sway 7s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.cloud{animation:drift 60s linear infinite}.c2{animation-duration:85s;animation-delay:-50s}@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(900px)}}
+.birds{animation:drift 24s linear infinite;animation-delay:-8s}
+.sun{animation:glow 5s ease-in-out infinite alternate}@keyframes glow{to{opacity:.8}}
+.swing{transform-origin:325px 150px;animation:swing 3s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+.hop{animation:hop 1.4s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-12px)}}
+.ball{animation:hop .9s ease-in-out infinite alternate}
+.fall{position:absolute;width:14px;height:9px;border-radius:0 100% 0 100%;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{from{top:15%;transform:translateX(0) rotate(0)}50%{transform:translateX(30px) rotate(200deg)}to{top:88%;transform:translateX(-10px) rotate(400deg)}}
+#mlist{display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow:auto;margin-top:8px}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(2.3rem,8vw,4.5rem);line-height:1.1}
+header p{max-width:52ch;margin:12px auto 22px}
+header button{background:#d9b25c;border-color:#d9b25c;color:#14261c}
+button{font:700 1rem Karla,system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:2px solid var(--leaf);background:var(--leaf);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--leaf)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{max-width:1100px;margin:auto;padding:32px 16px}
+input,select,textarea{width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--mute);background:var(--card);color:var(--ink)}
+.tools{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.tools input{flex:1 1 200px;width:auto}
+.scroll{overflow:auto;padding:8px 0 16px}
+.tree,.tree ul{display:flex;justify-content:center;list-style:none;margin:0;padding:0}
+.tree{width:max-content;min-width:100%}
+.tree ul{padding-top:22px;position:relative}
+.tree li{display:flex;flex-direction:column;align-items:center;padding:22px 8px 0;position:relative}.tree>li{padding-top:0}
+.tree ul:before,.tree ul li:after{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--gold)}
+.tree ul li:before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--gold)}
+.tree ul li:first-child:before{left:50%}.tree ul li:last-child:before{right:50%}
+.node{width:170px;border-radius:85px 85px 12px 12px;border:2px solid var(--gold);background:var(--card);color:var(--ink);padding:8px 8px 14px;font-weight:400;line-height:1.35;transition:transform .2s,opacity .2s}
+.node:hover{transform:translateY(-4px)}
+.face{display:grid;place-items:center;height:150px;border-radius:75px 75px 6px 6px;overflow:hidden;background:var(--leaf);color:var(--on);font:3rem 'Young Serif',Georgia,serif;margin-bottom:8px}
+.face img{width:100%;height:100%;object-fit:cover}
+.node b{display:block;font:400 1.05rem 'Young Serif',Georgia,serif}.node small{display:block;color:var(--mute)}
+.dim{opacity:.25}.tag{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:99px;font-size:.85rem;font-weight:700;border:1px solid currentColor}.living{color:var(--leaf)}.gone{color:var(--mute)}.events{padding-left:20px;border-left:3px solid var(--gold);list-style:none}.events li{margin:8px 0}.hot{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+dialog{width:min(560px,94vw);max-height:90vh;border:2px solid var(--gold);border-radius:16px;background:var(--card);color:var(--ink);padding:22px}
+dialog::backdrop{background:#000b}
+label{display:block;margin-top:12px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.gallery img,.gallery video{width:100%;height:170px;object-fit:cover;border-radius:8px;background:#000}
+.gallery video{object-fit:contain}
+.text{white-space:pre-wrap}.err{color:var(--red)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fall{display:none}}
+header{background:radial-gradient(circle at 70% 18%,#ffe3a0 0,#c9b56a 9%,#3f7563 32%,#12352c 75%)}
+.scene{height:clamp(340px,52vw,520px)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}h2{font-size:2rem}h3{color:var(--leaf);font-size:1.35rem;margin-top:18px}
+body{background:radial-gradient(ellipse at top,var(--card),var(--bg) 70%)}section{text-align:center}section .tree{text-align:center}
+.node{border:3px double var(--gold);box-shadow:0 12px 28px #0b2a1d33}.node b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.25rem}
+button{box-shadow:0 4px 12px #0b2a1d2e}
+input,select,textarea{border:1px solid #b58a2e88;border-radius:12px;padding:11px 13px}
+dialog{border:1px solid var(--gold);border-top:10px solid var(--leaf);border-radius:24px;box-shadow:0 30px 80px #0008;padding:28px}
+dialog::backdrop{background:#06170fcc;backdrop-filter:blur(6px)}dialog>h2{text-align:center;border-bottom:3px double var(--gold);padding-bottom:10px}
+.pills{display:flex;gap:10px;margin-top:6px}.pills button{flex:1}
+header{position:relative;padding:0}.scene{height:clamp(500px,85vh,680px)}
+.hero{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 12px;pointer-events:none;text-shadow:0 2px 10px #06170f,0 0 4px #06170f}
+.hero h1{margin:0}.hero p{margin:6px auto}.hero button{pointer-events:auto;text-shadow:none}
+.scroll{max-height:80vh;touch-action:pan-x pan-y;border:1px solid #b58a2e66;border-radius:18px;padding:20px 8px;cursor:grab}
+.tree ul:before,.tree ul li:after{border-left:3px solid var(--leaf)}.tree ul li:before{border-top:3px dashed var(--gold)}
+.wed{align-self:flex-start;margin-top:90px;width:48px;height:24px;line-height:22px;font-size:1.5rem;color:var(--red);background:linear-gradient(var(--red),var(--red)) center/100% 3px no-repeat}
+.key{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:10px 0}.key i{display:inline-block;width:30px;margin-right:6px;vertical-align:middle;border-top:3px solid var(--red)}
+.tree ul:before,.tree ul li:before,.tree ul li:after{display:none}.tree{position:relative}.tree ul{padding-top:40px}.node,.node+button{position:relative;z-index:1}.wed{visibility:hidden}
+</style>
+</head>
+<body>
+<header>
+<div class="scene" role="img" aria-label="A family gathered around a swaying tree, with mountains, sun, clouds and birds"><svg viewBox="0 0 800 300"><path d="M390 300q14-70 0-130h22q-12 60 2 130z" fill="#6a4a32"/><g class="crown" fill="#4f9b55"><circle cx="340" cy="140" r="60"/><circle cx="460" cy="140" r="60"/><circle cx="400" cy="95" r="80"/></g></svg></div>
+<div class="hero"><div><h1>Malajos and Illustrisimo Family Tree</h1>
+<p>Meet the people who came before us: where they came from, what they did, and the moments worth remembering.</p></div><div><button id="add" disabled>Create a profile</button>
+<p id="msg" role="status">Loading the family tree…</p></div></div>
+</header>
+<section>
+<h2>Our tree</h2>
+<div class="tools"><input id="find" type="search" placeholder="Search a name" aria-label="Search a name"></div>
+<p id="empty" hidden>No one here yet. Start with the oldest ancestor you know, then add their children.</p>
+<div class="scroll"><ul class="tree" id="tree"></ul></div>
+</section>
+<section><h2>Where we came from</h2><p>Choose a place to find who came from there.</p><div class="chips" id="places"></div></section>
+
+<dialog id="view"><h2 id="vname"></h2><p id="vstatus"></p><p id="vmeta"></p><h3>Life events</h3><ul class="events" id="vevents"></ul><h3>Hobbies</h3><p id="vhobbies"></p><h3>Top 5 songs</h3><ol id="vsongs"></ol><h3>What they did</h3><p id="vdeeds" class="text"></p><h3>Stories and memories</h3><p id="vstory" class="text"></p><div class="gallery" id="vplay"></div>
+<div class="row"><button id="edit">Edit</button><button class="alt" id="vmate"></button><button class="alt" id="vdel">Delete profile</button><span id="verr" class="err" role="alert"></span><button class="alt" id="vclose">Close</button></div></dialog>
+
+<dialog id="mdlg"><h2 id="mname"></h2><p id="mnone">No photos or videos yet.</p><div class="gallery" id="vmedia"></div><div class="row"><button id="madd">Add photos or videos</button><button class="alt" id="mclose">Close</button></div></dialog>
+
+<dialog id="form"><h2 id="head"></h2>
+<label>Full name<input id="name" maxlength="80"></label>
+<label>Male or female<select id="gender"><option>Male</option><option>Female</option></select></label>
+<label>Family line<select id="clan"><option>Malajos</option><option>Illustrisimo</option></select></label>
+<label>Father<select id="fatherId"></select></label>
+<label>Mother<select id="motherId"></select></label>
+<p style="margin:12px 0 4px"><b>Married to</b> (tap a name)</p><input id="mfind" type="search" placeholder="Search a name" aria-label="Search for your spouse"><div id="mlist"></div><select id="spouseId" hidden></select><small id="mhint"></small>
+<label>Spouse's name, if not yet on the tree<input id="spouse" maxlength="80"></label>
+<label>Came from (town, province)<input id="place" maxlength="80"></label>
+<label>Living or passed away?<select id="status"><option value="">Not sure</option><option value="living">Living</option><option value="deceased">Passed away</option></select></label>
+<label>Year born<input id="born" inputmode="numeric" maxlength="12"></label>
+<label>Year passed (if passed away)<input id="died" inputmode="numeric" maxlength="12"></label>
+<label>What they did (work, achievements)<textarea id="deeds" rows="3" maxlength="2000"></textarea></label>
+<label>Hobbies (3 to 5, separated by commas)<input id="hobbies" maxlength="300"></label>
+<label>Top 5 songs (one per line: title and artist, or a YouTube link)<textarea id="songs" rows="5" maxlength="1000"></textarea></label>
+<label>Life events (one per line, e.g. 1975: Moved to Manila)<textarea id="events" rows="4" maxlength="3000"></textarea></label>
+<label>Stories and memories<textarea id="story" rows="3" maxlength="3000"></textarea></label>
+<div id="cursongs" class="gallery"></div>
+<label id="songlabel">Upload up to 5 songs, MP3 or MP4 (50 MB each)<input id="songfiles" type="file" accept="audio/*,video/*" multiple></label>
+<div id="current" class="gallery"></div>
+<label id="uplabel">Add photos and videos (up to 50 MB each)<input id="files" type="file" accept="image/*,video/*" multiple></label>
+<p id="err" class="err" role="alert"></p>
+<div class="row"><button id="save">Save</button><button class="alt" id="close">Cancel</button><button class="alt" id="del">Delete</button></div>
+</dialog>
+
+<div id="gate" style="position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#10271df2;padding:16px;overflow:auto">
+<div style="background:var(--card);color:var(--ink);border-radius:20px;padding:24px;width:min(380px,100%)">
+<h2>Family sign in</h2>
+<label>Email<input id="gmail" type="email" autocomplete="email"></label>
+<label>Password (6 characters or more)<input id="gpass" type="password"></label>
+<label>Family code (first time only)<input id="gcode"></label>
+<div class="row"><button id="gin">Sign in</button><button id="gup" class="alt">Create account</button></div>
+<p id="gmsg" class="err" role="alert"></p></div></div>
+<button id="gout" class="alt" hidden style="position:fixed;left:10px;bottom:10px;z-index:6;background:var(--card)">Sign out</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(()=>{
+const sb=supabase.createClient('https://fxxiccnmnibhnusxhkbb.supabase.co','sb_publishable_v28SKP0LgoUTqYoY3YELQw_hbeFPnDp');
+const g=id=>document.getElementById(id),urls={};let uid='',done,listener=null;
+const ready=new Promise(r=>done=r),check=r=>{if(r.error)throw r.error;return r.data};
+window.blobUrl=id=>urls[id]||'';
+async function enter(){
+  const s=check(await sb.auth.getSession()).session;if(!s)return;
+  uid=s.user.id;
+  let ok=check(await sb.rpc('is_member'));
+  if(!ok&&g('gcode').value.trim())ok=check(await sb.rpc('join_family',{c:g('gcode').value.trim()}));
+  if(!ok){g('gmsg').textContent='Enter the correct family code, then tap Sign in.';return}
+  g('gate').style.display='none';g('gout').hidden=false;done();
+}
+async function auth(up){
+  g('gmsg').textContent='Please wait…';
+  try{
+    const c={email:g('gmail').value.trim(),password:g('gpass').value};
+    const d=check(await (up?sb.auth.signUp(c):sb.auth.signInWithPassword(c)));
+    g('gmsg').textContent=d.session?'':'Check your email to confirm, then sign in.';
+    await enter();
+  }catch(e){g('gmsg').textContent=e.message}
+}
+g('gin').onclick=()=>auth(false);g('gup').onclick=()=>auth(true);
+g('gout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+async function sign(ids){
+  const need=ids.filter(i=>!urls[i]);if(!need.length)return;
+  check(await sb.storage.from('family').createSignedUrls(need,86400)).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl});
+}
+async function load(){
+  if(!listener)return;
+  try{
+    const rows=check(await sb.from('people').select('*'));
+    await sign(rows.flatMap(r=>[...(r.data.media||[]),...(r.data.tunes||[])].map(m=>m.id)));
+    listener[0]({docs:rows.map(r=>({id:r.id,data:()=>({...r.data,owner:r.owner||''})}))});
+  }catch(e){listener[1](e)}
+}
+const db={
+  collection:()=>({onSnapshot:(a,b)=>{listener=[a,b];load();setInterval(()=>{if(!document.querySelector('dialog[open]'))load()},60000)}}),
+  doc:path=>{const id=path.split('/')[1];return{
+    set:async d=>{const{owner,...data}=d;check(await sb.from('people').upsert({id,data}));await load()},
+    delete:async()=>{if(!check(await sb.from('people').delete().eq('id',id).select()).length)throw new Error('Only the creator can delete this.');await load()}}}
+};
+const assets={upload:async f=>{
+  const id=crypto.randomUUID()+'.'+f.name.split('.').pop().replace(/\W/g,'');
+  check(await sb.storage.from('family').upload(id,f,{contentType:f.type}));await sign([id]);return{id}}};
+const user={id:async()=>uid,isOwner:async()=>false};
+window.claude={use:async n=>{await ready;return{db,assets,user}[n]}};
+enter().catch(e=>g('gmsg').textContent=e.message);
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id),F=['name','fatherId','motherId','spouse','place','born','died','deeds','story','status','events','hobbies','songs','clan','spouseId','gender'];
+function fill(keep){
+  const g=$('gender').value,want=g==='Male'?'Female':g==='Female'?'Male':'',q=$('mfind').value.trim().toLowerCase(),me=editing&&editing.id;
+  const list=people.filter(x=>want&&x.id!==me&&x.gender===want&&(x.id===keep||(' '+x.name.toLowerCase()).includes(' '+q)));
+  $('spouseId').replaceChildren(new Option('Not married or not on the tree yet',''),...list.map(x=>new Option(x.name,x.id)));
+  $('spouseId').value=list.some(x=>x.id===keep)?keep:'';
+  $('mlist').replaceChildren(...list.map(x=>{const on=x.id===$('spouseId').value,b=el('button',(on?'✓ ':'')+x.name,on?'':'alt');b.type='button';b.onclick=()=>fill(on?'':x.id);return b}));
+  $('mhint').textContent=!want?'Choose male or female first.':list.length?'':'No matching name found.';
+}
+$('gender').onchange=$('mfind').oninput=()=>fill($('spouseId').value);
+const mates=p=>people.filter(x=>x.id!==p.id&&(x.id===p.spouseId||x.spouseId===p.id));
+const mate=p=>mates(p).map(x=>x.name).join(', ')||p.spouse||'';
+let tunes=[];
+function player(m){const d=el('div'),v=show(m);v.style.height='110px';d.append(el('small',m.name||'Song'),v);return d}
+function album(p){editing=p;$('mname').textContent=p.name+': photos and videos';$('vmedia').replaceChildren(...(p.media||[]).map(show));$('mnone').hidden=!!(p.media||[]).length;$('madd').hidden=!db;$('mdlg').showModal()}
+function songthumbs(){$('cursongs').replaceChildren(...tunes.map((m,i)=>{const d=player(m),b=el('button','Remove','alt');b.onclick=()=>{tunes.splice(i,1);songthumbs()};d.append(b);return d}))}
+const lines=(t,re)=>(t||'').split(re).map(x=>x.trim()).filter(Boolean);
+function song(t){const li=el('li'),a=el('a','▶ '+t);a.href=t.startsWith('https://')?t:'https://www.youtube.com/results?search_query='+encodeURIComponent(t);a.target='_blank';a.rel='noopener noreferrer';a.style.color='var(--leaf)';li.append(a);return li}
+const state=p=>p.status==='deceased'||p.died?'Passed away':p.status==='living'?'Living':'';
+const tag=p=>el('span',state(p),'tag '+(state(p)==='Living'?'living':'gone'));
+let db=null,store=null,people=[],editing=null,media=[],sure=false,busy=false,picked=null,spot=null;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const by=id=>people.find(p=>p.id===id);
+const kids=id=>people.filter(p=>p.parent===id).sort((a,b)=>(parseInt(a.born)||9999)-(parseInt(b.born)||9999));
+function below(id,s=new Set([id])){kids(id).forEach(k=>{if(!s.has(k.id)){s.add(k.id);below(k.id,s)}});return s}
+function line(id){const me=by(id),m=!by(me.parent)&&mates(me).find(x=>by(x.parent)),start=m?m.id:id,s=below(start);let p=by(start);const up=new Set();while(p&&!up.has(p.id)){up.add(p.id);s.add(p.id);p=by(p.parent)}[...s].forEach(i=>mates(by(i)).forEach(x=>s.add(x.id)));return s}
+function show(m){const e=document.createElement(m.type==='video'?'video':'img');e.src=window.blobUrl(m.id);if(m.type==='video'){e.controls=true;e.preload='metadata'}else e.alt='Family photo';return e}
+function card(p){
+  const li=el('div'),b=el('button','','node'),face=el('span','','face'),photo=(p.media||[]).find(m=>m.type==='image');
+  if(photo)face.append(show(photo));else face.textContent=p.name.charAt(0);
+  b.dataset.id=p.id;b.append(face,el('b',p.name));
+  if(p.born||p.died)b.append(el('small',(p.born||'?')+(p.died?' – '+p.died:'')));
+  if(mate(p))b.append(el('small','Spouse: '+mate(p)));
+  if(state(p))b.append(tag(p));
+  b.onclick=()=>profile(p);
+  const pm=el('button','Photos & videos','alt');pm.style.cssText='margin-top:6px;padding:5px 12px;font-size:.85rem;background:var(--card)';pm.onclick=()=>album(p);li.append(b,pm);
+  li.style.textAlign='center';return li;
+}
+function branch(p,seen){
+  const group=[p,...mates(p).filter(x=>!by(x.parent)&&!seen.has(x.id))];
+  group.forEach(x=>seen.add(x.id));
+  const li=el('li'),row=el('div');row.style.cssText='display:flex';group.forEach((x,i)=>{if(i)row.append(el('span','♥','wed'));row.append(card(x))});li.append(row);
+  const c=group.flatMap(x=>kids(x.id)).filter(k=>!seen.has(k.id));
+  if(c.length){const u=el('ul');c.forEach(k=>{if(!seen.has(k.id))u.append(branch(k,seen))});li.append(u)}
+  return li;
+}
+function paint(){
+  const q=$('find').value.trim().toLowerCase(),set=picked&&by(picked)?line(picked):null;
+  document.querySelectorAll('.node').forEach(n=>{
+    const p=by(n.dataset.id),hit=q?p.name.toLowerCase().includes(q):spot?(p.place||'').trim()===spot:set?set.has(p.id):null;
+    n.classList.toggle('dim',hit===false);n.classList.toggle('hot',hit===true&&(!!q||!!spot||p.id===picked));
+  });
+}
+function render(){
+  const seen=new Set();$('tree').replaceChildren();
+  people.filter(p=>!by(p.parent)&&!mates(p).some(x=>by(x.parent))).forEach(p=>{if(!seen.has(p.id))$('tree').append(branch(p,seen))});
+  people.forEach(p=>{if(!seen.has(p.id))$('tree').append(branch(p,seen))});
+  $('empty').hidden=people.length>0;
+  const places=[...new Set(people.map(p=>(p.place||'').trim()).filter(Boolean))].sort();
+  if(!places.includes(spot))spot=null;
+  $('places').replaceChildren(...places.map(k=>{const b=el('button',k,spot===k?'':'alt');b.onclick=()=>{spot=spot===k?null:k;picked=null;$('find').value='';render()};return b}));
+  paint();wire();
+}
+function profile(p){
+  picked=p.id;spot=null;render();editing=p;
+  $('vname').textContent=p.name;
+  $('vstatus').replaceChildren(...(state(p)?[tag(p)]:[]));
+  const ev=(p.events||'').split('\n').filter(t=>t.trim());
+  $('vevents').replaceChildren(...(ev.length?ev:['Not written yet.']).map(t=>el('li',t)));
+  $('vmeta').textContent=[by(p.fatherId)?'Father: '+by(p.fatherId).name:'',by(p.motherId)?'Mother: '+by(p.motherId).name:'',p.gender||'',p.clan?'Family line: '+p.clan:'',p.born||p.died?(p.born||'?')+(p.died?' – '+p.died:''):'',p.place?'From '+p.place:'',mate(p)?'Spouse: '+mate(p):''].filter(Boolean).join(', ');
+  $('vdeeds').textContent=p.deeds||'Not written yet.';$('vstory').textContent=p.story||'Not written yet.';
+  $('vplay').replaceChildren(...(p.tunes||[]).map(player));
+  $('vhobbies').textContent=lines(p.hobbies,',').join(', ')||'Not written yet.';
+  const so=lines(p.songs,'\n').slice(0,5);$('vsongs').replaceChildren(...(so.length?so.map(song):[el('li','Not written yet.')]));
+  $('vmate').hidden=!db||!p.gender||mates(p).length>0;$('vmate').textContent=p.gender==='Male'?'Add his wife':'Add her husband';
+  $('edit').hidden=!db;$('vdel').hidden=!db||!mine(p);$('vdel').textContent='Delete profile';$('verr').textContent='';delete $('vdel').dataset.sure;$('view').showModal();
+}
+function thumbs(){$('current').replaceChildren(...media.map((m,i)=>{const d=el('div'),b=el('button','Remove','alt');b.onclick=()=>{media.splice(i,1);thumbs()};d.append(show(m),b);return d}))}
+function form(p){
+  editing=p;sure=false;media=[...((p&&p.media)||[])];$('err').textContent='';$('files').value='';
+  const no=p?below(p.id):new Set();
+  [['fatherId','Male'],['motherId','Female']].forEach(([k,g])=>$(k).replaceChildren(new Option('Not on the tree yet',''),...people.filter(x=>!no.has(x.id)&&x.gender===g).map(x=>new Option(x.name,x.id))));
+  F.forEach(k=>$(k).value=p?p[k]||'':'');
+  $('mfind').value='';fill(p&&p.spouseId||'');chips();
+  $('head').textContent=p?'Edit family member':'New family member';
+  $('del').hidden=!p||!mine(p);$('del').textContent='Delete';$('uplabel').hidden=!store;thumbs();tunes=[...((p&&p.tunes)||[])];$('songfiles').value='';$('songlabel').hidden=!store;songthumbs();$('form').showModal();
+}
+async function run(job){
+  busy=true;$('save').disabled=$('del').disabled=$('close').disabled=true;
+  try{await job();$('form').close()}
+  catch(e){$('err').textContent='Not saved. '+(e&&e.message||'Check your permission and try again.')}
+  busy=false;$('save').disabled=$('del').disabled=$('close').disabled=false;
+}
+$('add').onclick=()=>form(null);
+$('vmate').onclick=()=>{const p=editing;$('view').close();form(null);$('gender').value=p.gender==='Male'?'Female':'Male';$('clan').value=p.clan||'';fill(p.id);chips()};
+function chips(){['gender','clan'].forEach(id=>{const sel=$(id);sel.hidden=true;let w=$(id+'P');if(!w){w=el('div','','pills');w.id=id+'P';sel.parentNode.after(w)}w.replaceChildren(...[...sel.options].map(o=>{const b=el('button',o.value,sel.value===o.value?'':'alt');b.type='button';b.setAttribute('aria-pressed',sel.value===o.value);b.onclick=()=>{sel.value=o.value;if(sel.onchange)sel.onchange();chips()};return b}))})}
+$('edit').onclick=()=>{$('view').close();form(editing)};
+$('vdel').onclick=async()=>{
+  const b=$('vdel');
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}
+  b.disabled=true;
+  try{await db.doc('people/'+editing.id).delete();$('view').close()}
+  catch(e){$('verr').textContent='Not deleted. Check your permission and try again.'}
+  b.disabled=false;
+};
+$('vclose').onclick=()=>$('view').close();
+$('close').onclick=()=>$('form').close();
+$('form').oncancel=e=>{if(busy)e.preventDefault()};
+$('view').onclose=()=>$('vplay').replaceChildren();
+$('mdlg').onclose=()=>$('vmedia').replaceChildren();
+$('mclose').onclick=()=>$('mdlg').close();
+$('madd').onclick=()=>{$('mdlg').close();form(editing)};
+$('find').oninput=()=>{spot=null;picked=null;paint()};
+let z=1;const pane=document.querySelector('.scroll');
+function zoomAt(n,x,y){n=Math.min(1.8,Math.max(.35,n));const r=pane.getBoundingClientRect(),px=x-r.left,py=y-r.top,k=n/z;const l=(pane.scrollLeft+px)*k-px,t=(pane.scrollTop+py)*k-py;z=n;$('tree').style.zoom=z;pane.scrollLeft=l;pane.scrollTop=t}
+pane.addEventListener('wheel',e=>{e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+let gap=0;const span=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+pane.addEventListener('touchstart',e=>{if(e.touches.length===2)gap=span(e.touches)},{passive:true});
+pane.addEventListener('touchmove',e=>{const t=e.touches;if(t.length!==2||!gap)return;e.preventDefault();const g=span(t);zoomAt(z*g/gap,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2);gap=g},{passive:false});
+pane.addEventListener('touchend',()=>gap=0);
+$('save').onclick=()=>{
+  const d={};F.forEach(k=>d[k]=$(k).value.trim());
+  if(!d.name){$('err').textContent='Enter a name.';return}
+  if(!d.gender){$('err').textContent='Choose male or female.';return}
+  if(lines(d.hobbies,',').length>5){$('err').textContent='List up to 5 hobbies.';return}
+  if(lines(d.songs,'\n').length>5){$('err').textContent='List up to 5 songs.';return}
+  if(d.status==='living'&&d.died){$('err').textContent='A living person cannot have a year passed. Change one of them.';return}
+  const id=editing?editing.id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  run(async()=>{
+    const list=store?[...$('files').files]:[];
+    const songlist=store?[...$('songfiles').files]:[];
+    if(tunes.length+songlist.length>5)throw new Error('Keep up to 5 uploaded songs.');
+    if([...list,...songlist].some(f=>f.size>50*1048576))throw new Error('Each file must be 50 MB or smaller.');
+    const all=[...media];
+    for(let i=0;i<list.length;i++){
+      $('err').textContent='Uploading '+(i+1)+' of '+list.length+'…';
+      const a=await store.upload(list[i]);
+      all.push({id:a.id,type:list[i].type.startsWith('video')?'video':'image'});
+    }
+    const songs=[...tunes];
+    for(const f of songlist){
+      $('err').textContent='Uploading '+f.name+'…';
+      const a=await store.upload(f);songs.push({id:a.id,type:'video',name:f.name});
+    }
+    await db.doc('people/'+id).set({...d,media:all,tunes:songs,owner:editing?editing.owner||'':uid});
+  });
+};
+$('del').onclick=()=>{
+  if(!sure){sure=true;$('del').textContent='Tap again to delete';return}
+  run(()=>db.doc('people/'+editing.id).delete());
+};
+function wire(){
+  const T=$('tree'),NS='http://www.w3.org/2000/svg';T.querySelectorAll(':scope>svg').forEach(e=>e.remove());
+  const R=T.getBoundingClientRect(),k=R.width/T.offsetWidth||1,svg=document.createElementNS(NS,'svg');
+  svg.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none';
+  const box=id=>{const n=id&&T.querySelector('.node[data-id="'+CSS.escape(id)+'"]');if(!n)return;const r=n.getBoundingClientRect();return{x:(r.left+r.width/2-R.left)/k,l:(r.left-R.left)/k,r:(r.right-R.left)/k,t:(r.top-R.top)/k,b:(r.bottom-R.top)/k,li:n.closest('li')}};
+  const draw=(d,c,dash)=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.style.cssText='fill:none;stroke-width:3;stroke:var('+c+')';if(dash)e.style.strokeDasharray='8 5';svg.append(e)};
+  const done=new Set(),families={};
+  people.forEach(p=>mates(p).forEach(m=>{const key=[p.id,m.id].sort().join();if(done.has(key))return;done.add(key);
+    let a=box(p.id),b=box(m.id);if(!a||!b)return;if(a.x>b.x)[a,b]=[b,a];
+    const y=a.t+100;let hx=(a.r+b.l)/2,hy=y;
+    if(a.li===b.li)draw('M'+a.r+' '+y+'H'+b.l,'--red');
+    else{const low=Math.max(a.b,b.b)+60;draw('M'+a.x+' '+a.b+'C'+a.x+' '+low+' '+b.x+' '+low+' '+b.x+' '+b.b,'--red');hx=(a.x+b.x)/2;hy=(a.b+b.b)/8+low*.75}
+    const h=document.createElementNS(NS,'text');h.textContent='♥';h.setAttribute('x',hx);h.setAttribute('y',hy+8);h.setAttribute('text-anchor','middle');h.style.cssText='font-size:24px;fill:var(--red)';svg.append(h)}));
+  people.forEach(c=>{if(by(c.parent)){const key=[by(c.fatherId)?c.fatherId:'',by(c.motherId)?c.motherId:''].join('|')+'|'+c.parent;(families[key]=families[key]||[]).push(c)}});
+  Object.values(families).forEach(list=>{
+    const c=list[0],main=box(c.parent),other=box(c.parent===c.fatherId?c.motherId:c.fatherId),kidsAt=list.map(x=>box(x.id)).filter(Boolean);
+    if(!main||!kidsAt.length)return;
+    const pair=other&&other.li===main.li,sx=pair?(main.x+other.x)/2:main.x,sy=pair?main.t+100:main.b,bus=Math.min(...kidsAt.map(x=>x.t))-20,xs=[sx,...kidsAt.map(x=>x.x)];
+    draw('M'+sx+' '+sy+'V'+bus,'--leaf');
+    draw('M'+Math.min(...xs)+' '+bus+'H'+Math.max(...xs),list.length>1?'--gold':'--leaf',list.length>1);
+    kidsAt.forEach(x=>draw('M'+x.x+' '+bus+'V'+x.t,'--leaf'))});
+  T.prepend(svg);
+}
+new ResizeObserver(()=>wire()).observe($('tree'));
+let ac=null;
+function music(){
+  if(ac){ac.resume();return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();
+  const out=ac.createGain(),soft=ac.createBiquadFilter(),echo=ac.createDelay(1),back=ac.createGain();
+  out.gain.value=.7;soft.type='lowpass';soft.frequency.value=1800;echo.delayTime.value=.47;back.gain.value=.35;
+  out.connect(soft);soft.connect(ac.destination);soft.connect(echo);echo.connect(back);back.connect(echo);back.connect(ac.destination);
+  const note=(f,at,dur,v,rise)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+rise);g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(g);g.connect(out);o.start(at);o.stop(at+dur)};
+  const bars=[[130.8,261.6,329.6,392,493.9],[110,220,261.6,329.6,392],[87.3,174.6,220,261.6,329.6],[98,196,246.9,293.7,329.6]],order=[1,2,3,4,3,2];
+  let n=0,next=0;
+  setInterval(()=>{if(ac.state!=='running')return;next=Math.max(next,ac.currentTime+.05);
+    while(next<ac.currentTime+1){const b=bars[(n/6|0)%4],i=n%6;if(!i){note(b[0],next,5,.045,1.2);note(b[1],next,5,.025,1.6)}note(b[order[i]],next,3,.05,.04);next+=.75;n++}},300);
+}
+addEventListener('click',music,{capture:true,once:true});addEventListener('keydown',music,{capture:true,once:true});
+document.addEventListener('play',()=>ac&&ac.suspend(),true);
+const resume=()=>{if(ac)ac.resume()};
+['pause','ended'].forEach(n=>document.addEventListener(n,resume,true));
+['view','mdlg','form'].forEach(id=>$(id).addEventListener('close',resume));
+music();
+let uid='',boss=false;
+const mine=p=>p.owner?p.owner===uid:boss;
+const slow=setTimeout(()=>$('msg').textContent='Still connecting. Make sure you are signed in.',10000);
+(async()=>{
+  if(window.claude)[db,store]=await Promise.all([window.claude.use('db'),window.claude.use('assets')]);
+  if(!db){clearTimeout(slow);$('msg').textContent='Sign in to see and add to the family tree.';return}
+  const user=await window.claude.use('user');
+  if(user){uid=(await user.id())||'';boss=await user.isOwner()}
+  db.collection('people').onSnapshot(s=>{
+    clearTimeout(slow);$('msg').textContent='';$('add').disabled=false;
+    people=s.docs.map(d=>({...d.data(),id:d.id}));people.forEach(p=>{if(!p.fatherId&&!p.motherId&&by(p.parent))p[by(p.parent).gender==='Female'?'motherId':'fatherId']=p.parent});const own=p=>!!(by(p.fatherId)||by(p.motherId));people.forEach(p=>{const c=[p.fatherId,p.motherId].map(by).filter(Boolean);p.parent=((c.find(own)||c[0])||{}).id||''});render();
+  },()=>{clearTimeout(slow);$('msg').textContent='Could not load the tree. Please reopen the page.'});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const box=document.querySelector('.scene');let R;
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,2,.1,100),V=THREE.Vector3;
+S.add(new THREE.HemisphereLight('#fff6dc','#1c4030',.8));const L=new THREE.DirectionalLight('#ffd48a',.75);L.position.set(6,9,7);S.add(L);
+const lam=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
+const tree=new THREE.Group();S.add(tree);
+const bark=lam('#6a4a32'),tips=[],up=new V(0,1,0);
+function limb(a,dir,len,r,depth){
+  const b=a.clone().addScaledVector(dir,len),m=new THREE.Mesh(new THREE.CylinderGeometry(r*.65,r,len,9),bark);
+  m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,dir);tree.add(m);
+  if(!depth){tips.push(b);return}
+  for(let i=0;i<3;i++){const g=i*2.09+depth*1.3,d=dir.clone().multiplyScalar(.75).add(new V(Math.cos(g)*.75,.2,Math.sin(g)*.75)).normalize();limb(b,d,len*.78,r*.62,depth-1)}
+}
+limb(new V(0,0,0),new V(0,1,0),2.3,.5,3);
+const leafGeo=new THREE.CircleGeometry(.17,6);leafGeo.scale(1,.6,1);
+const N=tips.length*130,foliage=new THREE.InstancedMesh(leafGeo,lam('#ffffff'),N),o=new THREE.Object3D(),col=new THREE.Color(),greens=['#2f7a47','#4f9b55','#7fb65c','#a9c964','#e3bd52'];
+for(let i=0;i<N;i++){o.position.set(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(Math.cbrt(Math.random())*1.05).add(tips[i%tips.length]);o.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);o.updateMatrix();foliage.setMatrixAt(i,o.matrix);foliage.setColorAt(i,col.set(greens[Math.floor(Math.random()*(Math.random()<.1?5:4))]))}
+tree.add(foliage);
+const hill=new THREE.Mesh(new THREE.SphereGeometry(14,48,24),lam('#3f7a45'));hill.scale.y=.12;hill.position.y=-1.65;S.add(hill);
+const fall=[...Array(60)].map((_,i)=>{const m=new THREE.Mesh(leafGeo,lam(greens[1+i%4]));S.add(m);return{m,x:Math.random()*9-4.5,y:Math.random()*7,z:Math.random()*5-2,v:.3+Math.random()*.4}});
+const pos=new Float32Array(180);for(let i=0;i<180;i++)pos[i]=i%3===1?Math.random()*7:Math.random()*12-6;
+const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const flies=new THREE.Points(fg,new THREE.PointsMaterial({color:'#ffe58a',size:.09,transparent:true}));S.add(flies);
+let turn=0,down=null;const cv=R.domElement;cv.style.cssText='width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab';box.replaceChildren(cv);
+cv.onpointerdown=e=>{down=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>down=null;
+cv.onpointermove=e=>{if(down===null)return;turn-=(e.clientX-down)*.008;down=e.clientX};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(ms){
+  const t=still?0:ms/1000,w=box.clientWidth,h=box.clientHeight;
+  R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
+  const a=turn+t*.05;const d=15/Math.min(1,Math.max(w/h,.65));C.position.set(Math.sin(a)*d,5,Math.cos(a)*d);C.lookAt(0,4.2,0);
+  tree.rotation.z=Math.sin(t*.7)*.014;
+  fall.forEach((f,i)=>{f.m.position.set(f.x+Math.sin(t+i)*.6,((f.y-t*f.v)%7+7)%7,f.z);f.m.rotation.set(t+i,t*.6,i)});
+  flies.position.y=Math.sin(t*.6)*.3;flies.material.opacity=.6+Math.sin(t*2)*.3;
+  R.render(S,C);if(!still)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if(still)addEventListener('resize',()=>requestAnimationFrame(frame));
+})();
+</script>
+</body>
+</html>
